@@ -1,8 +1,12 @@
 # Welcome to the Dungeon_Adventure wiki!
 
+<br>
+
 ## The history of this project:
 
 In the 1980s text adventures were a respectable genre of computer games. But times have changed: in the 21st century, they pale in comparison to modern MMORPGs with 3D engines. Where books survived the rise of the film, text-based games quickly lost the battle against their graphic counterparts. "Interactive fiction" is kept alive by an active community, but its commercial value has long since disappeared.
+
+<br>
 
 ## As a child I was fascinated by Zork!
 
@@ -11,6 +15,8 @@ Zork is a popular series of video games of the text adventure genre. Developed o
 Zork is set in an labyrinth that is part of the "Great Underground Empire". The player is a nameless adventurer with the goal of finding the hidden treasures in the subsoil and returning alive to the surface, while at the same time trying to escape the gruesome enemies (monsters who live in darkness). The universe and the chronology of Zork have been enhanced by the subsequent works of interactive fiction by Infocom.
 
 In March 2007, Zork was declared one of the ten most important video games of all time by Henry Lowood of Stanford University.
+
+<br>
 
 ## The birth of this project:
 
@@ -21,6 +27,8 @@ I developed this project slowly (very slowly) during these years, and I decided 
 * Recently the original sources of Zork and Colossal Cave Adventure have been released. Some users have taken these sources and have cleaned and improved the code making it more readable and modern. I want to do the same thing with this project.
 
 * This project is a wonderful memory of when I lived happily, I was fine and I had no problem. It represents a creature of mine, and a passion that has never vanished over the years.
+
+<br>
 
 ## Development choices (and C language):
 
@@ -34,6 +42,8 @@ This is just a small list of unique features that make the C language the best c
 * C is one of the most used and versatile languages that exist. There is a lot of documentation on the web.
 * Learning C language is a long-term investment (unlike some modern languages).
 * Many other good reasons...
+
+<br>
 
 ## Why are you here?
 
