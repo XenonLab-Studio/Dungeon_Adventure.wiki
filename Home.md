@@ -1,4 +1,4 @@
-# Welcome to the Dungeon_Adventure wiki!
+# Welcome to the Dungeon Adventure wiki!
 
 <br>
 
