@@ -176,6 +176,37 @@ I made up the syntax myself, so it is safe to assume there are no standard tools
 
 We actually need to call this AWK script three times to generate the C sources:
 
-**awk -v pass=h  -f object.awk object.txt >  ../include/object.h**
-**awk -v pass=c1 -f object.awk object.txt >  ../src/object.c**
-**awk -v pass=c2 -f object.awk object.txt >> ../src/object.c**
+* awk -v pass=h  -f object.awk object.txt >  ../include/object.h
+* awk -v pass=c1 -f object.awk object.txt >  ../src/object.c
+* awk -v pass=c2 -f object.awk object.txt >> ../src/object.c
+
+This will generate a new object.h and object.c, which should be identical (save for layout).
+
+object.c is generated in two steps; for object.h, a single pass is sufficient. I could have created three separate AWK scripts, one for each pass, but instead I created one big script that combined all three, which seemed like the right thing to do considering the many similarities.
+
+The code generation script is very simple; does not check the syntax on attribute values. Most typos made in object.txt pass through the generator without errors. This is not a problem: the syntax checks made later by the C compiler are sufficient. When compiling fails, the trick is to recognize errors in the C code, then find and correct the original source in object.txt. To make this task a little easier, the least I could do was to let the code generator add some comments in the generated C code (see object.awk).
+
+The AWK script can also pass errors to the C compiler, issuing a #error directive as part of the generated code.
+
+Notes:
+
+* Important: at the time, it did not make any manual changes to object.h and object.c; these would only be 
+  discarded by the code generation process.
+
+* This combination of languages ​​(C, AWK and a domain-specific language) may seem initially confusing. Moreover, 
+  this is still relatively simple compared to the combination of server-side and client-side techniques with 
+  which the average web developer is confronted.
+
+* Because object.txt is converted to simple C code, compiled and linked with the other modules, all of its data 
+  will be part of the final executable. Like any source file, object.txt should not be present when the 
+  executable is running (for example, when someone is playing). This, of course, is just a matter of choice. It 
+  is very well possible to keep object.txt regardless of the executable and make the executable import data from 
+  object.txt at runtime. This is particularly interesting when you build an adventures development system. Keep 
+  in mind that it will make the code slightly more complicated; requires more effort in analyzing object.txt, 
+  since there will not be any C compiler to support me.
+
+## Visualization
+
+When it comes to choosing a domain-specific language, keep in mind that code generation is not its only advantage. A simple AWK script, similar to the one above, can be used to display a virtual world map by drawing a chart.
+
+Currently under development...
